@@ -21,14 +21,14 @@ class TicketCommentController extends Controller
             'comment' => 'required|string',
         ]);
 
-        // Sukuriame komentarą ir išsaugome į kintamąjį
+        // Sukuria komentarą ir išsaugo į kintamąjį
         $comment = TicketComment::create([
             'ticket_id' => $ticket->id,
             'user_id' => auth()->id(),
             'comment' => $request->comment,
         ]);
 
-        // Siunčiame el. laišką ticket savininkui
+        // Siunčia el. laišką ticket savininkui
         Mail::to($ticket->user->email)->send(new TicketCommentAdded($ticket, $comment));
 
         return back()->with('success', 'Comment added.');

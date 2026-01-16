@@ -7,9 +7,7 @@ use Illuminate\Http\Request;
 
 class CategoryController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
+    // Rodyti visas kategorijas
     public function index()
     {
                 $this->authorizeAdmin();
@@ -18,9 +16,7 @@ class CategoryController extends Controller
 
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
+    // Rodyti naujos kategorijos kūrimo formą
     public function create()
     {
         $this->authorizeAdmin();
@@ -28,9 +24,7 @@ class CategoryController extends Controller
 
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
+    // Saugoti naują kategoriją
     public function store(Request $request)
     {
         $this->authorizeAdmin();
@@ -45,17 +39,7 @@ class CategoryController extends Controller
 
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(Category $category)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
+    // Rodyti norimos kategorijos redagavimo formą
     public function edit(Category $category)
     {
         $this->authorizeAdmin();
@@ -63,9 +47,7 @@ class CategoryController extends Controller
 
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
+    // Atnaujinti norimą kategoriją
     public function update(Request $request, Category $category)
     {
         $this->authorizeAdmin();
@@ -80,9 +62,7 @@ class CategoryController extends Controller
 
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
+    // Ištrinti norimą kategoriją
     public function destroy(Category $category)
     {
         $this->authorizeAdmin();
